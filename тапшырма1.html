@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>1. Single select</h2>
+<select id="single" onchange="showSingle()">
+  <option value="">Тандаңыз</option>
+  <option>Ош</option>
+  <option>Бишкек</option>
+  <option>Жалал-Абад</option>
+</select>
+<p id="resSingle"></p>
+
+<hr>
+
+<h2>2. Multiple select</h2>
+<select id="multi" multiple onchange="showMulti()">
+  <option>Русский</option>
+  <option>Кыргызский</option>
+  <option>English</option>
+  <option>Казакский</option>
+  <option>Немецкий</option>
+</select>
+<p id="resMulti"></p>
+
+<hr>
+
+<h2>3. Dynamic / Dependent</h2>
+<select id="olko" onchange="changeCity()">
+  <option value="">Өлкө тандаңыз</option>
+  <option value="kg">Кыргызстан</option>
+  <option value="kz">Казакстан</option>
+</select>
+
+<select id="shaar">
+  <option>Алгач өлкө тандаңыз</option>
+</select>
+
+<script>
+function showSingle() {
+  let val = document.getElementById("single").value;
+  document.getElementById("resSingle").innerText = "Сиз тандадыңыз: " + val;
+
+}
+
+function showMulti() {
+  let select = document.getElementById("multi");
+  let result = [];
+  for (let i = 0; i < select.options.length; i++) {
+    if (select.options[i].selected) result.push(select.options[i].text);
+  }
+  document.getElementById("resMulti").innerText = "Сиз тандадыңыз: " + result.join(", ");
+}
+
+function changeCity() {
+  let olko = document.getElementById("olko").value;
+  let shaar = document.getElementById("shaar");
+  shaar.innerHTML = "";
+
+  if (olko === "kg") {
+    shaar.innerHTML = "<option>Ош</option><option>Бишкек</option><option>Талас</option>";
+  } else if (olko === "kz") {
+    shaar.innerHTML = "<option>Алматы</option><option>Астана</option><option>Шымкент</option>";
+  }
+}
+</script>
+
+</body>
+</html>
